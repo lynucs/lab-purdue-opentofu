@@ -1,0 +1,27 @@
+---
+# Versions logicielles du rôle Proxy (Squid SSL-Bump)
+squid_version: "5.5-27.el9_9.1"
+openssl_version: "3.5.5-2.el9_8"
+
+squid_packages:
+  - "squid-{{ squid_version }}"
+  - "openssl-{{ openssl_version }}"
+  - ca-certificates
+  - acl
+
+# Paramètres réseau & service Squid
+squid_port: 3128
+squid_allowed_nets:
+  - 192.168.20.0/24
+  - 192.168.30.0/24
+
+squid_user: squid
+squid_group: squid
+
+# Paramètres SSL-Bump & cache
+squid_ssl_dir: /etc/squid/ssl
+squid_ssl_db_path: /var/spool/squid/ssl_db
+squid_ssl_db_size_mb: 20
+squid_dynamic_cert_mem_cache_size: 16MB
+squid_cache_size_mb: 100
+squid_security_file_certgen_bin: /usr/lib64/squid/security_file_certgen

@@ -1,0 +1,4 @@
+---
+# Paramètres SIEM Wazuh
+wazuh_user: wazuh
+wazuh_ossec_conf: /var/ossec/etc/ossec.conf

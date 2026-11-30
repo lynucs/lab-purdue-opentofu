@@ -1,0 +1,22 @@
+---
+# Versions logicielles du rôle Reverse Proxy WAF (Nginx + ModSecurity + OWASP CRS)
+nginx_version: "1.20.1"
+nginx_modsecurity_version: "1.0.4-18.el9"
+libmodsecurity_version: "3.0.17"
+crs_version: "4.14.0"
+
+rp_packages:
+  - "nginx-{{ nginx_version }}"
+  - "nginx-mod-modsecurity-{{ nginx_modsecurity_version }}"
+  - "libmodsecurity-{{ libmodsecurity_version }}"
+  - acl
+
+# Paramètres applicatifs Nginx & ModSecurity
+nginx_https_port: 8443
+nginx_user: "nginx"
+modsec_audit_log: /var/log/nginx/modsec_audit.log
+
+# Paramètres réseau propres à l'hôte webrelay (iDMZ)
+waf_listen_ip: "192.168.20.20"
+waf_allowed_nets:
+  - "192.168.10.0/24"
